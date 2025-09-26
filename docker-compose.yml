@@ -7,14 +7,14 @@ services:
       SPRING_PROFILES_ACTIVE: dev
     ports:
       - "8081:8081"
-      - "5005:5005"
+      - "5005:5006"
     volumes:
       - .:/storefront:z
     networks:
       - ecommerce-net
 networks:
-   ecommerce-net:
-     name: ecommerce-net
-     external: true
+  ecommerce-net:
+    name: ecommerce-net
+    external: true
 volumes:
   db:

@@ -6,10 +6,10 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.web.client.RestClient;
 
 @Configuration
-public class WarehouseClientConfig {
+public class StorefrontClientConfig {
 
     @Bean
-    RestClient storeFrontClient(@Value("${warehouse.base-path}") final String basePath){
+    RestClient storefrontClient(@Value("${warehouse.base-path}") final String basePath){
         return RestClient.create(basePath);
     }
 }

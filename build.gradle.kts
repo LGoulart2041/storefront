@@ -54,12 +54,16 @@ dependencies {
 
 tasks.named("build") {
     doLast {
-        val trigger = file("src/main/resource/trigger.txt")
+        val trigger = file("src/main/resources/trigger.txt")
         if(!trigger.exists()){
             trigger.createNewFile()
         }
         trigger.writeText(Date().time.toString())
     }
+}
+
+tasks.named<JavaExec>("bootRun"){
+    jvmArgs = listOf("-Xrunjdwp:transport=dt_socket,server=y,suspend=n,address=*:5005")
 }
 
 tasks.withType<Test> {
